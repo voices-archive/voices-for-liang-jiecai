@@ -1,0 +1,25 @@
+name: { en: Jeremy Lin, zh: 林书豪 }
+category: [sports]
+ethnicity: [chinese]   # 台湾裔美国人，中英文媒体普遍称“华裔球星”
+role: { zh: 前 NBA 球员, en: Former NBA player }
+statements:
+  - date: 2026-12-08
+    platform: instagram
+    url: https://www.instagram.com/p/DgrjBFfGMmh/
+    # archive.ph 提交时遇到人机验证，待手动完成后替换为 archive_url
+    archive_pending: true
+    screenshot: ./2026-12-08.png
+    # 帖子共四张图：悼文、布鲁克林大桥集会照片、“5D 旁观者干预法”、家属 GoFundMe 二维码（周杰伦快拍转发的就是这张）。
+    # 悼文在第一张图里，无配文。节选第三段最后两句（连续原文，未删改）
+    quote: "It is clear that we must do more together to keep each other safe. Jacky’s cousin Jimmy spoke at a rally on Saturday and said it best, “We do not want hatred. We do not want revenge. We want love. We want justice. And we want every ordinary person to have the right to return home safely.”"
+    quote_lang: en
+    excerpt: true
+    translations:
+      zh: 显然，我们必须携手做得更多，守护彼此的安全。Jacky 的表亲 Jimmy 周六在集会上说得最好：“我们不要仇恨。我们不要报复。我们要爱。我们要正义。我们要每一个普通人，都有平安回家的权利。”
+    action:
+      zh: 在 Instagram 发文悼念，并附上家属 GoFundMe 募捐二维码和旁观者干预指南
+      en: "Posted a tribute on Instagram with the family's GoFundMe QR code and a bystander-intervention guide"
+    sources:
+      - { name: TalkBasket, url: "https://www.talkbasket.net/232854-jeremy-lin-reacts-to-fatal-new-york-attack" }
+      - { name: HoopsHype (USA Today), url: "https://www.hoopshype.com/story/sports/nba/rumors/2026/12/09/jeremy-lin-i-am-heartened-by-the-community-members/93156469007/" }
+    verification: { status: verified, date: 2026-12-13 }
