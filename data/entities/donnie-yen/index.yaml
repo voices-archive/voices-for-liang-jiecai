@@ -1,0 +1,25 @@
+name: { en: Donnie Yen, zh: 甄子丹 }
+category: [film-tv]
+ethnicity: [chinese]
+role: { zh: 《叶问》系列主演, en: Star of the Ip Man films }
+statements:
+  - date: 2026-12-08
+    platform: instagram
+    url: https://www.instagram.com/p/Dgrn6qNTckX/
+    # Instagram 存档：archive.ph 需要人机验证，待手动提交后替换为 archive_url
+    archive_pending: true
+    screenshot: ./2026-12-08.png
+    # 配文是一大段英文，节选中间连续的两句（未删改）。
+    # 他另有一个中文版（潇湘晨报经新浪转载，可能发在微博），这里的中文是对英文原帖的翻译。
+    quote: "He could have been my father, or anyone’s father. This demands accountability, and we owe him justice."
+    quote_lang: en
+    excerpt: true
+    translations:
+      zh: 他可能是我的父亲，也可能是任何人的父亲。这件事必须有人负责，我们欠他一个公道。
+    action:
+      zh: 在 Instagram 发文悼念，讲述自己少年时在美国作为华人少数族裔遭遇的不公
+      en: Posted a tribute on Instagram, recalling the injustice he faced as a Chinese minority teenager in the U.S.
+    sources:
+      - { name: Fox News, url: "https://www.foxnews.com/entertainment/jacky-liang-day-asian-hollywood-actors-condemn-subway-attackers-who-killed-chinese-chef" }
+      - { name: 潇湘晨报（新浪）, url: "https://news.sina.cn/gn/2026-12-08/detail-inkcmuzk2795153.d.html" }
+    verification: { status: verified, date: 2026-12-13 }
