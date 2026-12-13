@@ -25,6 +25,7 @@ const statement = ({ image }: { image: any }) =>
       platform: z.enum(keysOf('platforms')),
       url: webUrl.optional(), // 原帖 / 原声明
       archive_url: webUrl.optional(), // archive.org 等存档
+      archive_pending: z.boolean().default(false), // true = 存档还没拿到（X 常见），页面显示“存档中”
       screenshot: image().optional(), // 同文件夹里的截图
       quote: z.string().min(1).max(800).optional(), // 原文，原样保留
       quote_lang: z.enum(keysOf('languages')).optional(),
@@ -51,6 +52,8 @@ const statement = ({ image }: { image: any }) =>
         ctx.addIssue({ code: 'custom', path: ['translations'], message: `译文不能和原文同为 ${s.quote_lang}` });
       if (!s.url && !s.archive_url && s.sources.length === 0)
         ctx.addIssue({ code: 'custom', path: ['sources'], message: '必须至少有一个出处：url、archive_url 或 sources' });
+      if (s.archive_pending && s.archive_url)
+        ctx.addIssue({ code: 'custom', path: ['archive_pending'], message: '已有 archive_url 时去掉 archive_pending' });
       if (!s.quote && !s.action)
         ctx.addIssue({ code: 'custom', path: ['quote'], message: 'quote 和 action 至少填一个' });
     });

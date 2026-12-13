@@ -35,6 +35,8 @@ const UI = {
   originalPost: { zh: '原帖', en: 'Original post' },
   originalStatement: { zh: '原声明', en: 'Original statement' },
   archive: { zh: '存档', en: 'Archive' },
+  archivePending: { zh: '存档中', en: 'Archive pending' },
+  archivePendingTip: { zh: '存档暂未完成，内容以截图为准', en: 'No archived snapshot yet; see the screenshot' },
   noOriginal: { zh: '暂无原帖链接', en: 'No original link yet' },
   source: { zh: '报道', en: 'Source' },
   action: { zh: '行动', en: 'Action' },

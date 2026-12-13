@@ -6,8 +6,8 @@ statements:
   - date: 2026-12-08
     platform: x
     url: https://x.com/JacksonWang852/status/2130219309796659244
-    # archive.org 拒绝存档 X。archive.ph 第一次（iEBKJ）失败，2026-12-12 重新提交，抓取中，待确认是否成功
-    archive_url: https://archive.ph/LZBRM
+    # archive.org 拒绝存档 X；archive.ph 三次提交（iEBKJ、LZBRM、2026-12-13 手动）均失败。内容以截图为准
+    archive_pending: true
     screenshot: ./2026-12-08.png
     # 全文，保留原帖换行（中间单独一行的“.”也是原文）
     quote: |-

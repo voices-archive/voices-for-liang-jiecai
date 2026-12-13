@@ -13,5 +13,6 @@ const originalLabel = s.platform === 'press-statement' ? t(lang, 'originalStatem
   <span class="when">{fmtDate(s.date, lang)} · {label('platforms', s.platform, lang)}</span>
   {s.url ? <a class="original" href={s.url} target="_blank" rel="noopener">{originalLabel}</a> : <span class="muted">{t(lang, 'noOriginal')}</span>}
   {s.archive_url && <a href={s.archive_url} target="_blank" rel="noopener">{t(lang, 'archive')}</a>}
+  {s.archive_pending && <span class="muted" title={t(lang, 'archivePendingTip')}>{t(lang, 'archivePending')}</span>}
   {s.sources.map((src) => <a href={src.url} target="_blank" rel="noopener">{t(lang, 'source')}: {src.name}</a>)}
 </div>

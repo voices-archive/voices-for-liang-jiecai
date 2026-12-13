@@ -32,6 +32,7 @@ statements:                                # 每次发声一条，可以有多�
     platform: instagram                    # 见 platforms
     url: https://www.instagram.com/p/...   # 原帖
     archive_url: https://web.archive.org/... # 存档（建议）
+    # archive_pending: true                 # 暂时拿不到存档时用（X 帖子默认这样），页面显示“存档中”
     screenshot: ./2026-12-08.png           # 截图（建议）
     quote: "原文，一字不改"
     quote_lang: en                         # 原文语言：zh / en / ko / ja / other
