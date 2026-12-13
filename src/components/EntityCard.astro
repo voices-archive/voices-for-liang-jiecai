@@ -1,0 +1,50 @@
+---
+import type { Lang } from '../lib/taxonomy';
+import { label } from '../lib/taxonomy';
+import { summarize, type Entity } from '../lib/entities';
+import { t, pick, displayName, href } from '../i18n/ui';
+import Tags from './Tags.astro';
+import Quote from './Quote.astro';
+import Links from './Links.astro';
+
+interface Props { e: Entity; lang: Lang }
+const { e, lang } = Astro.props;
+const d = e.data;
+const sum = summarize(e);
+// 卡片内容跟随排序：按最早排显示第一次发声，按最近排显示最新一次。两个版本都生成，由 CSS 切换
+const latest = sum.statements[0];
+const first = sum.statements[sum.statements.length - 1];
+const variants = first === latest ? [{ v: 'both', s: latest }] : [{ v: 'first', s: first }, { v: 'latest', s: latest }];
+const n = displayName(d.name, lang);
+const initials = d.name.en.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const search = [d.name.en, d.name.zh, d.role?.zh, d.role?.en, ...sum.statements.flatMap((x) => [x.quote, x.translations?.zh, x.translations?.en, x.action?.zh, x.action?.en])]
+  .filter(Boolean).join(' ').toLowerCase();
+---
+<article
+  class="card"
+  data-ethnicity={(d.ethnicity ?? []).join(' ')}
+  data-category={d.category.join(' ')}
+  data-platform={sum.platforms.join(' ')}
+  data-status={sum.status}
+  data-search={search}
+  data-first={sum.first.toISOString().slice(0, 10)}
+  data-latest={sum.latest.toISOString().slice(0, 10)}
+>
+  <header class="card-top">
+    <div class="avatar">{initials}</div>
+    <div class="who">
+      <a class="name" href={href(lang, `p/${e.id}`)}>{n.main}{n.sub && <small> {n.sub}</small>}</a>
+      {d.role && <div class="role">{pick(d.role, lang)}</div>}
+    </div>
+    <span class={`status s-${sum.status}`}>{label('statuses', sum.status, lang)}</span>
+  </header>
+  <Tags e={e} lang={lang} />
+  {variants.map(({ v, s }) => (
+    <div class="stmt" data-variant={v}>
+      <Quote s={s} lang={lang} />
+      {s.action && <div class="act"><b>{t(lang, 'action')}:</b> {pick(s.action, lang)}</div>}
+      <Links s={s} lang={lang} />
+    </div>
+  ))}
+  {sum.statements.length > 1 && <a class="more" href={href(lang, `p/${e.id}`)}>{t(lang, 'allStatements', { n: sum.statements.length })}</a>}
+</article>

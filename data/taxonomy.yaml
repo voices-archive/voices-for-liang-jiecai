@@ -1,0 +1,64 @@
+# 所有筛选维度的可选值。数据文件里只能使用这里列出的 key。
+# 新增一个选项：在对应分组下加一行 key + 中英文标签即可。
+
+# 身份：这个人或机构属于哪个圈子。可多选，例如 [music, film-tv]
+# organization / company / government 是机构，其余都是个人
+categories:
+  film-tv:       { zh: 影视, en: Film & TV }
+  music:         { zh: 音乐, en: Music }
+  sports:        { zh: 体育, en: Sports }
+  business-tech: { zh: 商界 / 科技, en: Business & tech }
+  media-creator: { zh: 媒体 / 网红, en: Media & creators }
+  politics:      { zh: 政界, en: Politics }
+  organization:  { zh: 组织, en: Organization }
+  company:       { zh: 企业, en: Company }
+  government:    { zh: 政府机构, en: Government body }
+  other:         { zh: 其他, en: Other }
+
+# 族裔只用于个人（身份不是 organization / company / government 的条目）。
+# 只填本人公开认同或可靠报道明确说明的身份，拿不准就填 unspecified。
+# 混血或多重身份可以填多个，例如 [chinese, non-asian]。
+ethnicities:
+  chinese:         { zh: 华裔, en: Chinese }
+  korean:          { zh: 韩裔, en: Korean }
+  japanese:        { zh: 日裔, en: Japanese }
+  vietnamese:      { zh: 越南裔, en: Vietnamese }
+  filipino:        { zh: 菲律宾裔, en: Filipino }
+  south-asian:     { zh: 南亚裔, en: South Asian }
+  southeast-asian: { zh: 东南亚裔, en: Southeast Asian }
+  other-asian:     { zh: 其他亚裔, en: Other Asian }
+  non-asian:       { zh: 非亚裔, en: Non-Asian }
+  unspecified:     { zh: 未标注, en: Unspecified }
+
+platforms:
+  x:               { zh: X, en: X }
+  instagram:       { zh: Instagram, en: Instagram }
+  threads:         { zh: Threads, en: Threads }
+  facebook:        { zh: Facebook, en: Facebook }
+  tiktok:          { zh: TikTok, en: TikTok }
+  youtube:         { zh: YouTube, en: YouTube }
+  truth-social:    { zh: Truth Social, en: Truth Social }
+  weibo:           { zh: 微博, en: Weibo }
+  xiaohongshu:     { zh: 小红书, en: Xiaohongshu }
+  wechat:          { zh: 微信, en: WeChat }
+  douyin:          { zh: 抖音, en: Douyin }
+  press-statement: { zh: 官方声明, en: Press statement }
+  interview:       { zh: 采访, en: Interview }
+  rally:           { zh: 集会 / 游行, en: Rally / march }
+  legislature:     { zh: 议会, en: Legislature }
+  donation:        { zh: 捐款, en: Donation }
+  other:           { zh: 其他, en: Other }
+
+# 引用原文的语言
+languages:
+  zh: { zh: 中文, en: Chinese }
+  en: { zh: 英文, en: English }
+  ko: { zh: 韩文, en: Korean }
+  ja: { zh: 日文, en: Japanese }
+  other: { zh: 其他, en: Other }
+
+# 每次发声的核实状态
+statuses:
+  verified: { zh: 已核实, en: Verified }
+  pending:  { zh: 待核实, en: Pending }
+  disputed: { zh: 存疑, en: Disputed }

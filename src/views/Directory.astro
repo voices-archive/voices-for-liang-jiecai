@@ -1,0 +1,162 @@
+---
+import type { Lang } from '../lib/taxonomy';
+import { taxonomy, label } from '../lib/taxonomy';
+import { getEntities, missingTranslations } from '../lib/entities';
+import { t } from '../i18n/ui';
+import Layout from '../components/Layout.astro';
+import EntityCard from '../components/EntityCard.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const rows = await getEntities();
+
+if (lang === 'zh') {
+  const missing = missingTranslations(rows.map((r) => r.entry));
+  if (missing.length) console.warn(`\n[翻译提醒] ${missing.length} 处缺翻译（不影响发布）：\n  ` + missing.join('\n  ') + '\n');
+}
+
+// 只显示数据里实际出现过的选项，并按出现次数排序
+const count = (vals: string[][]) => {
+  const c: Record<string, number> = {};
+  vals.flat().forEach((v) => (c[v] = (c[v] ?? 0) + 1));
+  return Object.entries(c).sort((a, b) => b[1] - a[1]);
+};
+const dims = [
+  // 顺序与卡片标签一致：族裔 → 身份
+  { key: 'ethnicity', group: 'ethnicities', title: t(lang, 'ethnicity'), opts: count(rows.map((r) => r.entry.data.ethnicity ?? [])) },
+  { key: 'category', group: 'categories', title: t(lang, 'category'), opts: count(rows.map((r) => r.entry.data.category)) },
+  { key: 'platform', group: 'platforms', title: t(lang, 'platform'), opts: count(rows.map((r) => r.platforms)) },
+  { key: 'status', group: 'statuses', title: t(lang, 'status'), opts: count(rows.map((r) => [r.status])) },
+] as const;
+
+const subParts = t(lang, 'siteSub').split('{name}');
+
+const stats = [
+  [rows.length, t(lang, 'statTotal')],
+  [rows.reduce((n, r) => n + r.statements.length, 0), t(lang, 'statStatements')],
+  [rows.filter((r) => r.status === 'verified').length, t(lang, 'statVerified')],
+  ['$' + rows.reduce((n, r) => n + r.donation, 0).toLocaleString('en-US'), t(lang, 'statDonated')],
+];
+---
+<Layout lang={lang}>
+  <header class="hero">
+    <h1>{t(lang, 'heroPre')} <span>{t(lang, 'heroName')}</span> {t(lang, 'heroPost')}</h1>
+    <p>{subParts[0]}<strong>{t(lang, 'fullName')}</strong>{subParts[1]}</p>
+    <div class="stats">{stats.map(([v, l]) => <div><b>{v}</b><small>{l}</small></div>)}</div>
+  </header>
+
+  <main class="wrap">
+    <section class="bar" id="filters">
+      <div class="bar-top">
+        <input class="search" id="q" type="search" placeholder={t(lang, 'search')} />
+        <button type="button" id="reset" hidden>✕ {t(lang, 'reset')}</button>
+      </div>
+      <div class="groups">
+        {dims.map((d) => (
+          <div class="group">
+            <span class="glabel">{d.title}</span>
+            <div class="opts">
+              {d.opts.map(([v, n]) => (
+                <button type="button" class="chip" data-k={d.key} data-v={v} aria-pressed="false">
+                  {label(d.group as keyof typeof taxonomy, v, lang)}<em>{n}</em>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+    <div class="meta">
+      <span id="count" data-tpl={t(lang, 'showing')} data-total={rows.length}>{t(lang, 'showing', { n: rows.length, total: rows.length })}</span>
+      <label class="sort">{t(lang, 'sort')}
+        <select id="sort">
+          <option value="first">{t(lang, 'sortFirst')}</option>
+          <option value="latest">{t(lang, 'sortLatest')}</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid" id="grid" data-sort="first">
+      {rows.map((r) => <EntityCard e={r.entry} lang={lang} />)}
+    </div>
+    <p class="empty" id="empty" hidden>{t(lang, 'empty')}</p>
+  </main>
+</Layout>
+
+<script>
+  // 筛选：同一维度内是“或”，不同维度之间是“且”。筛选状态写进网址，方便分享。
+  const cards = [...document.querySelectorAll<HTMLElement>('.card')];
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+  const q = document.getElementById('q') as HTMLInputElement;
+  const countEl = document.getElementById('count')!;
+  const sel: Record<string, Set<string>> = {};
+  chips.forEach((c) => (sel[c.dataset.k!] ??= new Set()));
+
+  const grid = document.getElementById('grid')!;
+  const sortEl = document.getElementById('sort') as HTMLSelectElement;
+  const name = (c: HTMLElement) => c.querySelector('.name')!.textContent!;
+  // 排序方式；平手时一律按“先发声的在前”。排序和筛选互相独立，“清除筛选”不会重置排序
+  const SORTS: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+    first: () => 0,
+    latest: (a, b) => b.dataset.latest!.localeCompare(a.dataset.latest!),
+  };
+  function sortCards() {
+    const cmp = SORTS[sortEl.value] ?? SORTS.first;
+    grid.dataset.sort = sortEl.value; // CSS 据此切换卡片上显示哪一次发声
+    [...cards]
+      .sort((a, b) => cmp(a, b) || a.dataset.first!.localeCompare(b.dataset.first!) || name(a).localeCompare(name(b)))
+      .forEach((c) => grid.appendChild(c));
+  }
+
+  const params = new URLSearchParams(location.search);
+  for (const k of Object.keys(sel)) params.get(k)?.split(',').forEach((v) => sel[k].add(v));
+  q.value = params.get('q') ?? '';
+  if (params.get('sort') && SORTS[params.get('sort')!]) sortEl.value = params.get('sort')!;
+
+  function apply() {
+    const term = q.value.trim().toLowerCase();
+    let n = 0;
+    for (const card of cards) {
+      const ok =
+        (!term || card.dataset.search!.includes(term)) &&
+        Object.entries(sel).every(([k, s]) => !s.size || (card.dataset[k] ?? '').split(' ').some((v) => s.has(v)));
+      card.hidden = !ok;
+      if (ok) n++;
+    }
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(sel[c.dataset.k!].has(c.dataset.v!))));
+    countEl.textContent = countEl.dataset.tpl!.replace('{n}', String(n)).replace('{total}', countEl.dataset.total!);
+    document.getElementById('empty')!.hidden = n > 0;
+
+    const p = new URLSearchParams();
+    for (const [k, s] of Object.entries(sel)) if (s.size) p.set(k, [...s].join(','));
+    if (term) p.set('q', term);
+    if (sortEl.value !== 'first') p.set('sort', sortEl.value);
+    // 有筛选或搜索时才显示“清除筛选”
+    document.getElementById('reset')!.hidden = !term && Object.values(sel).every((s) => !s.size);
+    history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
+  }
+
+  chips.forEach((c) => c.addEventListener('click', () => {
+    const s = sel[c.dataset.k!];
+    s.has(c.dataset.v!) ? s.delete(c.dataset.v!) : s.add(c.dataset.v!);
+    apply();
+  }));
+  q.addEventListener('input', apply);
+  sortEl.addEventListener('change', () => { sortCards(); apply(); });
+  document.getElementById('reset')!.addEventListener('click', () => {
+    Object.values(sel).forEach((s) => s.clear());
+    q.value = '';
+    apply();
+  });
+  sortCards();
+  apply();
+
+  // 引用文字在上层，所以能选中复制。单击（没有选中文字）时照样进入详情页；拖选文字时不跳转
+  document.querySelectorAll<HTMLElement>('.card .quote').forEach((el) => {
+    el.addEventListener('click', (ev) => {
+      if (getSelection()?.toString()) return;
+      const link = el.closest('.card')!.querySelector<HTMLAnchorElement>('.name')!;
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) window.open(link.href, '_blank');
+      else location.href = link.href;
+    });
+  });
+</script>

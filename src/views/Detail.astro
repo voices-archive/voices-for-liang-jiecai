@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import type { Lang } from '../lib/taxonomy';
+import { label } from '../lib/taxonomy';
+import { summarize, type Entity } from '../lib/entities';
+import { t, pick, displayName, href } from '../i18n/ui';
+import Layout from '../components/Layout.astro';
+import Quote from '../components/Quote.astro';
+import Links from '../components/Links.astro';
+import Tags from '../components/Tags.astro';
+
+interface Props { e: Entity; lang: Lang }
+const { e, lang } = Astro.props;
+const d = e.data;
+const sum = summarize(e);
+const n = displayName(d.name, lang);
+---
+<Layout lang={lang} title={n.main} path={`p/${e.id}`}>
+  <main class="wrap detail">
+    <a class="back" href={href(lang)}>{t(lang, 'back')}</a>
+    <h1>{n.main}{n.sub && <small> {n.sub}</small>}</h1>
+    {d.role && <p class="role">{pick(d.role, lang)}</p>}
+    <Tags e={e} lang={lang} />
+
+    <h2>{t(lang, 'statements')}</h2>
+    {sum.statements.map((s) => (
+      <section class="statement">
+        <span class={`status s-${s.verification.status}`}>{label('statuses', s.verification.status, lang)}</span>
+        <Quote s={s} lang={lang} />
+        {s.action && <div class="act"><b>{t(lang, 'action')}:</b> {pick(s.action, lang)}</div>}
+        {s.screenshot && (
+          <a class="shot" href={s.screenshot.src} target="_blank" rel="noopener">
+            <Image src={s.screenshot} alt={`${t(lang, 'screenshot')}: ${n.main}`} width={Math.min(640, s.screenshot.width)} format="webp" />
+          </a>
+        )}
+        {s.verification.note && <p class="note">{t(lang, 'note')}: {s.verification.note}</p>}
+        <Links s={s} lang={lang} />
+      </section>
+    ))}
+  </main>
+</Layout>

@@ -1,0 +1,14 @@
+---
+/* 人物标签：族裔 → 身份，顺序与筛选栏一致 */
+import type { Lang } from '../lib/taxonomy';
+import { label } from '../lib/taxonomy';
+import type { Entity } from '../lib/entities';
+
+interface Props { e: Entity; lang: Lang }
+const { e, lang } = Astro.props;
+const d = e.data;
+---
+<div class="tags">
+  {(d.ethnicity ?? []).map((x) => <span class="tag eth">{label('ethnicities', x, lang)}</span>)}
+  {d.category.map((c) => <span class="tag">{label('categories', c, lang)}</span>)}
+</div>

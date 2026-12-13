@@ -1,0 +1,17 @@
+---
+import type { Lang } from '../lib/taxonomy';
+import type { Statement } from '../lib/entities';
+import { t, fmtDate } from '../i18n/ui';
+import { label } from '../lib/taxonomy';
+
+interface Props { s: Statement; lang: Lang }
+const { s, lang } = Astro.props;
+// 官方声明叫“原声明”，其余（社交媒体等）叫“原帖”
+const originalLabel = s.platform === 'press-statement' ? t(lang, 'originalStatement') : t(lang, 'originalPost');
+---
+<div class="links">
+  <span class="when">{fmtDate(s.date, lang)} · {label('platforms', s.platform, lang)}</span>
+  {s.url ? <a class="original" href={s.url} target="_blank" rel="noopener">{originalLabel}</a> : <span class="muted">{t(lang, 'noOriginal')}</span>}
+  {s.archive_url && <a href={s.archive_url} target="_blank" rel="noopener">{t(lang, 'archive')}</a>}
+  {s.sources.map((src) => <a href={src.url} target="_blank" rel="noopener">{t(lang, 'source')}: {src.name}</a>)}
+</div>

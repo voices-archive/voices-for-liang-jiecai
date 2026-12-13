@@ -1,0 +1,22 @@
+name: { en: Daniel Dae Kim }
+category: [film-tv]
+ethnicity: [korean]
+role: { zh: 美剧《迷失》主演, en: Star of the TV series Lost }
+statements:
+  - date: 2026-12-05
+    platform: x
+    url: https://x.com/danieldaekim/status/2129129611997155797
+    archive_url: https://archive.ph/LicV0   # archive.today 快照，2026-12-09 01:00 UTC
+    screenshot: ./2026-12-05.png
+    # 长帖，节选连续的两句。原帖中写作 "Jackie"
+    quote: "He was murdered. Painful echoes of those who met a similar fate rise again from the depths of history, leaving many of us in the Asian American community wondering whether we will ever be safe in our own country."
+    quote_lang: en
+    excerpt: true
+    translations:
+      zh: 他是被谋杀的。那些遭遇过相同命运的人，他们痛苦的回响再一次从历史深处升起，让我们许多亚裔美国人不禁怀疑：在自己的国家里，我们是否还能安全。
+    action: { zh: 发长文悼念，并 @ 纽约市长 Mamdani，质问他能否兑现保护亚裔社区的承诺, en: "Posted a long tribute and tagged Mayor Mamdani, asking whether he would deliver the change he promised" }
+    sources:
+      - { name: NBC News, url: "https://www.nbcnews.com/news/us-news/outrage-chef-liang-jie-cai-subway-beating-rcna613093" }
+      - { name: South China Morning Post, url: "https://scmp.com/news/world/united-states-canada/article/3377004/jacky-liangs-subway-killing-actor-daniel-kim-tells-mamdani-deliver-change" }
+      - { name: TheWrap, url: "https://www.thewrap.com/media-platforms/politics/daniel-dae-kim-zohran-mamdani-hakeem-jeffries-jacky-liang-death-reactions/" }
+    verification: { status: verified, date: 2026-12-12 }

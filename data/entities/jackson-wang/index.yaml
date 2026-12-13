@@ -1,0 +1,35 @@
+name: { en: Jackson Wang, zh: 王嘉尔 }
+category: [music]
+ethnicity: [chinese]
+role: { zh: GOT7 成员, en: Member of GOT7 }
+statements:
+  - date: 2026-12-08
+    platform: x
+    url: https://x.com/JacksonWang852/status/2130219309796659244
+    # archive.org 拒绝存档 X。archive.ph 第一次（iEBKJ）失败，2026-12-12 重新提交，抓取中，待确认是否成功
+    archive_url: https://archive.ph/LZBRM
+    screenshot: ./2026-12-08.png
+    # 全文，保留原帖换行（中间单独一行的“.”也是原文）
+    quote: |-
+      Rest in peace
+      No one deserves such violence
+      .
+      No hatred
+      No revenge
+      More love and justice
+    quote_lang: en
+    translations:
+      zh: |-
+        安息
+        没有人应该遭受这样的暴力
+        不要仇恨
+        不要报复
+        要更多的爱与正义
+    action:
+      zh: 在 X 发文悼念；募捐页面上有一笔署名 Jackson Wang 的 10 万美元捐款，多家媒体报道为他本人所捐（本人未公开确认）
+      en: "Posted a tribute on X; a $100,000 donation listed under the name Jackson Wang was widely reported as his (not publicly confirmed by him)"
+    donation_usd: 100000
+    sources:
+      - { name: The Standard (HK), url: "https://www.thestandard.com.hk/entertainment/article/350802/Asian-stars-show-support-for-family-of-Chinese-chef-killed-in-New-York-Jackson-Wang-donates-100000" }
+      - { name: The Independent, url: "https://www.newsbreak.com/the-independent-517119/5059845539844-growing-list-of-stars-speak-out-over-chef-jacky-liang-s-killing-in-new-york-subway-attack" }
+    verification: { status: verified, date: 2026-12-12 }

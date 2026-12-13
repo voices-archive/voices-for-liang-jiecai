@@ -1,0 +1,8 @@
+---
+import { getCollection } from 'astro:content';
+import Detail from '../../views/Detail.astro';
+export async function getStaticPaths() {
+  return (await getCollection('entities')).map((e) => ({ params: { id: e.id }, props: { e } }));
+}
+---
+<Detail e={Astro.props.e} lang="zh" />

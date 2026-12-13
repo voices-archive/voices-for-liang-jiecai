@@ -1,0 +1,33 @@
+---
+import type { Lang } from '../lib/taxonomy';
+import { t, href, other } from '../i18n/ui';
+import '../styles/global.css';
+
+interface Props { lang: Lang; title?: string; path?: string }
+const { lang, title, path = '' } = Astro.props;
+const alt = other(lang);
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
+    <title>{title ? `${title} · ${t(lang, 'siteTitle')}` : t(lang, 'siteTitle')}</title>
+    <meta name="description" content={t(lang, 'siteSub', { name: t(lang, 'fullName') })} />
+    <link rel="alternate" hreflang={alt === 'zh' ? 'zh-CN' : 'en'} href={href(alt, path)} />
+  </head>
+  <body>
+    <header class="topnav">
+      <a class="brand" href={href(lang)} aria-label={t(lang, 'siteTitle')}>
+        <span class="mark" aria-hidden="true"></span>#WeAreJacky
+      </a>
+      <nav class="langs" aria-label="Language">
+        <a href={href('zh', path)} lang="zh" aria-current={lang === 'zh' ? 'true' : undefined}>中文</a>
+        <a href={href('en', path)} lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+      </nav>
+    </header>
+    <slot />
+    <footer>{t(lang, 'footer')}</footer>
+  </body>
+</html>

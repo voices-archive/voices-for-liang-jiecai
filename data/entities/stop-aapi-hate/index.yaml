@@ -1,0 +1,19 @@
+name: { en: Stop AAPI Hate }
+category: [organization]
+role: { zh: 美国亚太裔反仇恨组织, en: US coalition tracking and fighting anti-AAPI hate }
+statements:
+  - date: 2026-12-07
+    platform: press-statement
+    url: https://stopaapihate.org/2026/12/07/a-statement-from-stop-aapi-hate-on-the-killing-of-jacky-jie-cai-liang/
+    archive_url: https://web.archive.org/web/20261212233435/https://stopaapihate.org/2026/12/07/a-statement-from-stop-aapi-hate-on-the-killing-of-jacky-jie-cai-liang/
+    screenshot: ./2026-12-07.png
+    # 长篇声明，节选第二段开头连续的两句
+    quote: "The killing of Jacky Liang was senseless and horrific, and we mourn his death. Our hearts are with his family and loved ones, and with Asian communities across the country who are navigating layers of horror, outrage, and fear in the aftermath."
+    quote_lang: en
+    excerpt: true
+    translations:
+      zh: 梁杰财遇害毫无意义、令人震惊，我们为他的离去哀悼。我们的心与他的家人和亲友同在，也与全国各地正在经历恐惧、愤怒与不安的亚裔社区同在。
+    action:
+      zh: 发表声明，呼吁全面调查、为家属讨回公道；同时谴责事件引发的反黑人言论，呼吁亚裔与非裔团结
+      en: "Issued a statement calling for a full investigation and justice for the family, and condemned the anti-Black racism that followed, urging Asian-Black solidarity"
+    verification: { status: verified, date: 2026-12-12 }

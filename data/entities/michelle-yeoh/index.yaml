@@ -1,0 +1,26 @@
+name: { en: Michelle Yeoh, zh: 杨紫琼 }
+category: [film-tv]
+ethnicity: [chinese]
+role: { zh: 奥斯卡影后, en: Academy Award-winning actress }
+statements:
+  - date: 2026-12-08
+    platform: instagram
+    url: https://www.instagram.com/p/DgrTIN3MWHm/
+    archive_url: https://archive.ph/k4qjz   # archive.today 快照，2026-12-12
+    screenshot: ./2026-12-08.png
+    # 帖子共四段，节选第二段（完整一段，未删改）
+    quote: "To Jacky's family, our Asian community, and everyone grieving this loss, please know that you are not alone. Seeing so many people come together in solidarity is a powerful reminder of the strength we find in standing together."
+    quote_lang: en
+    excerpt: true
+    translations:
+      zh: 致 Jacky 的家人、我们的亚裔社群，以及所有为此悲痛的人：请知道，你们并不孤单。看到这么多人团结在一起，有力地提醒了我们：彼此守望，就是我们的力量。
+    action:
+      zh: "在 Instagram 发文悼念，呼吁反对种族歧视和偏见；向家属募捐捐款 25,000 美元"
+      en: "Posted a tribute on Instagram calling to stand against racism and prejudice; donated $25,000 to the family's fundraiser"
+    donation_usd: 25000
+    # 捐款：GoFundMe 的公开“最高捐款”列表只显示到 25,000 美元档的一部分，未能直接看到她的名字；以多家报道为准
+    sources:
+      - { name: TMZ, url: "https://www.tmz.com/2026/12/08/michelle-yeoh-donates-jacky-liang-gofundme/" }
+      - { name: The Star (Malaysia), url: "https://thestar.com.my/lifestyle/entertainment/2026/12/09/michelle-yeoh-donates-rm103000-to-family-of-new-york-chef-killed-in-subway-attack" }
+      - { name: Fox News, url: "https://www.foxnews.com/entertainment/jacky-liang-day-asian-hollywood-actors-condemn-subway-attackers-who-killed-chinese-chef" }
+    verification: { status: verified, date: 2026-12-12 }

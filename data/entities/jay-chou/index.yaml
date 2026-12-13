@@ -1,0 +1,23 @@
+name: { en: Jay Chou, zh: 周杰伦 }
+category: [music]
+ethnicity: [chinese]
+# role 省略：没有比“音乐”更具体、又不带主观评价的身份可写
+statements:
+  - date: 2026-12-08
+    platform: instagram
+    # Instagram 快拍 24 小时后消失，没有原帖链接。
+    # 截图来自看看新闻 Knews 保存的快拍画面（账号 jaychou 有认证标记），存档为新浪报道页面。
+    # 2026-12-12 登录 Instagram 查过：精选快拍里没有这条，12/1–12/11 的正式帖子里也没有相关内容。
+    archive_url: https://web.archive.org/web/20261212233927/https://news.sina.cn/gj/2026-12-08/detail-inkcmqtn2848307.d.html
+    screenshot: ./2026-12-08.png
+    quote: "請別再傷害這些在異鄉努力生活的人"
+    quote_lang: zh
+    translations:
+      en: Please stop hurting these people who are working hard to build a life far from home.
+    action:
+      zh: 在 Instagram 快拍转发林书豪的悼文和家属募捐二维码，并配上这句话
+      en: "Shared Jeremy Lin's tribute and the family's fundraiser QR code on Instagram Stories, adding this line"
+    sources:
+      - { name: 看看新闻 Knews（新浪）, url: "https://news.sina.cn/gj/2026-12-08/detail-inkcmqtn2848307.d.html" }
+      - { name: Fox News, url: "https://www.foxnews.com/entertainment/jacky-liang-day-asian-hollywood-actors-condemn-subway-attackers-who-killed-chinese-chef" }
+    verification: { status: verified, date: 2026-12-12 }
