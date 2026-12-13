@@ -1,0 +1,28 @@
+name: { en: Liu Yifei, zh: 刘亦菲 }
+category: [film-tv]
+ethnicity: [chinese]
+role: { zh: 迪士尼真人版《花木兰》主演, en: "Star of Disney's live-action Mulan" }
+statements:
+  - date: 2026-12-08
+    platform: instagram
+    url: https://www.instagram.com/p/DgrmPU7T61S/
+    # Instagram 存档：archive.ph 需要人机验证，待手动提交后替换为 archive_url
+    archive_pending: true
+    screenshot: ./2026-12-08.png
+    # 注意 Fox 等报道把首句误引为 "both heartbreaking and infuriating"，原文是 "infuriating and heartbreaking"。
+    # 她另有一个措辞略不同的中文版（光明网全文转载，可能发在微博），这里的中文是对英文原帖的翻译。
+    # 配文共四段，节选第三段（完整一段，未删改）
+    quote: "This world should never let down those who work hard to make a living. Whenever we see others going through hardship, I hope we can reach out to one another and come together to help those who need our help."
+    quote_lang: en
+    excerpt: true
+    translations:
+      zh: 这个世界永远不该辜负那些努力谋生的人。每当看到别人身处困境，我希望我们都能向彼此伸出手，团结起来，帮助那些需要我们帮助的人。
+    action:
+      zh: 在 Instagram 发文悼念；募捐页面上有一笔署名 Yifei Liu 的 6 万美元捐款，多家媒体报道为她本人所捐（本人未公开确认）
+      en: "Posted a tribute on Instagram; a $60,000 donation listed under the name Yifei Liu was widely reported as hers (not publicly confirmed by her)"
+    donation_usd: 60000
+    # 2026-12-13 在 GoFundMe 最高捐款列表中看到 “Yifei Liu $60,000”
+    sources:
+      - { name: Fox News, url: "https://www.foxnews.com/entertainment/jacky-liang-day-asian-hollywood-actors-condemn-subway-attackers-who-killed-chinese-chef" }
+      - { name: 光明网（红网）, url: "https://m.gmw.cn/2026-12/09/content_1304593448.htm" }
+    verification: { status: verified, date: 2026-12-13 }
