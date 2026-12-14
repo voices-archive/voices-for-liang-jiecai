@@ -6,8 +6,7 @@ statements:
   - date: 2026-12-08
     platform: instagram
     url: https://www.instagram.com/p/Dgrn6qNTckX/
-    # Instagram 存档：archive.ph 需要人机验证，待手动提交后替换为 archive_url
-    archive_pending: true
+    archive_url: https://archive.ph/MMqsg   # archive.today 快照，2026-12-14 13:29 UTC
     screenshot: ./2026-12-08.png
     # 配文是一大段英文，节选中间连续的两句（未删改）。
     # 他另有一个中文版（潇湘晨报经新浪转载，可能发在微博），这里的中文是对英文原帖的翻译。

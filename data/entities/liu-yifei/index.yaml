@@ -6,8 +6,7 @@ statements:
   - date: 2026-12-08
     platform: instagram
     url: https://www.instagram.com/p/DgrmPU7T61S/
-    # Instagram 存档：archive.ph 需要人机验证，待手动提交后替换为 archive_url
-    archive_pending: true
+    archive_url: https://archive.ph/b0BwW   # archive.today 快照，2026-12-14 01:47 UTC
     screenshot: ./2026-12-08.png
     # 注意 Fox 等报道把首句误引为 "both heartbreaking and infuriating"，原文是 "infuriating and heartbreaking"。
     # 她另有一个措辞略不同的中文版（光明网全文转载，可能发在微博），这里的中文是对英文原帖的翻译。

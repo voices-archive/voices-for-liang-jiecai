@@ -6,8 +6,7 @@ statements:
   - date: 2026-12-08
     platform: instagram
     url: https://www.instagram.com/p/DgrjBFfGMmh/
-    # archive.ph 提交时遇到人机验证，待手动完成后替换为 archive_url
-    archive_pending: true
+    archive_url: https://archive.ph/AsM7Y   # archive.today 快照，2026-12-14 01:44 UTC
     screenshot: ./2026-12-08.png
     # 帖子共四张图：悼文、布鲁克林大桥集会照片、“5D 旁观者干预法”、家属 GoFundMe 二维码（周杰伦快拍转发的就是这张）。
     # 悼文在第一张图里，无配文。节选第三段最后两句（连续原文，未删改）
